@@ -27,14 +27,39 @@ approves — a governed migration, not a silent bulk delete.
 Trigger phrases: "clean up our CRM", "too many duplicates", "fix our company names",
 "merge these contacts".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/crm-data-cleanup` | `.claude/skills/crm-data-cleanup` |
+| OpenAI Codex | `~/.agents/skills/crm-data-cleanup` | `.agents/skills/crm-data-cleanup` |
+| OpenCode | `~/.config/opencode/skills/crm-data-cleanup` | `.opencode/skills/crm-data-cleanup` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/crm-data-cleanup.git ~/.claude/skills/crm-data-cleanup
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/crm-data-cleanup.git ~/.agents/skills/crm-data-cleanup
+```
+
+Older Codex builds read `~/.codex/skills/crm-data-cleanup` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -86,7 +111,7 @@ each merge with before/after values and the approving person.
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 7/10 cases, mean score 80.3.
+Status: passed 9/10 cases (mean score 95.8) on 2026-12-06.
 
 ## Regional notes
 
